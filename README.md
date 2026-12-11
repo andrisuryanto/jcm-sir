@@ -1,5 +1,7 @@
 # JCM-SIR
 
+![CI](https://github.com/andrisuryanto/jcm-sir/actions/workflows/ci.yml/badge.svg)
+
 Aplikasi internal JCM-SIR (Laravel + Inertia + React).
 
 ## Development
