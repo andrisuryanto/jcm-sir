@@ -69,11 +69,11 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Build frontend
+        run: npm run build
+
       - name: Pint
         run: vendor/bin/pint --test --format agent
 
       - name: Tests
         run: php artisan test --compact
-
-      - name: Build frontend
-        run: npm run build
