@@ -17,14 +17,14 @@ class AdminDashboardController extends Controller
         $statusCounts = Project::query()
             ->select('status')
             ->get()
-            ->countBy(fn(Project $project) => $project->status->value);
+            ->countBy(fn (Project $project) => $project->status->value);
 
         $recentProjects = Project::query()
             ->withCount('users')
             ->latest()
             ->take(6)
             ->get()
-            ->map(fn(Project $project) => [
+            ->map(fn (Project $project) => [
                 'id' => $project->id,
                 'code' => $project->code,
                 'name' => $project->name,
@@ -45,7 +45,7 @@ class AdminDashboardController extends Controller
                 'users' => User::query()->count(),
                 'active_users' => User::query()->where('is_active', true)->count(),
                 'projects_without_admin' => Project::query()
-                    ->whereDoesntHave('users', fn($query) => $query
+                    ->whereDoesntHave('users', fn ($query) => $query
                         ->where('project_user.role', ProjectRole::ProjectAdmin->value))
                     ->count(),
             ],
