@@ -1,0 +1,20 @@
+name: Deploy Staging
+
+on:
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Serapis
+    runs-on: [self-hosted, Linux, X64, serapis]
+    environment:
+      name: staging
+      url: http://192.168.10.138:8010
+
+    steps:
+      - name: Deploy
+        working-directory: /home/apps/jcm-sir
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+          ./deploy
